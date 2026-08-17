@@ -1,0 +1,27 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# After a post is saved, Netlify rebuilds the site (running build-blog.js),
+# which turns this Markdown file into a real blog/<slug>.html page.
+publish_mode: simple
+media_folder: "assets/img/blog"
+public_folder: "/assets/img/blog"
+
+collections:
+  - name: "blog"
+    label: "Blog Posts"
+    folder: "content/blog"
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} — {{date}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "URL Slug", name: "slug", widget: "string", hint: "Used in the page URL, e.g. my-post-title. Lowercase, hyphens only, no spaces." }
+      - { label: "Publish Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Excerpt", name: "excerpt", widget: "text", hint: "One or two sentences shown on the blog listing page and in search results." }
+      - { label: "Cover Image", name: "image", widget: "image", hint: "Recommended size: 1200x630." }
+      - { label: "Author", name: "author", widget: "string", default: "StowFlex Team" }
+      - { label: "Tags", name: "tags", widget: "list", default: ["warehousing"] }
+      - { label: "Body", name: "body", widget: "markdown" }
